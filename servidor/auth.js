@@ -8,9 +8,7 @@
 
 const jwt = require('jsonwebtoken');
 const config = require('./config');
-//const { expressjwt } = require('express-jwt');
-//const jwksRsa = require('jwks-rsa');
-// valida el token contra el JWKS de Keycloak, algorithms: ['RS256']
+
 
 // [VULN-4] Verificacion de JWT insegura.
 //   - No se valida la firma con la llave publica de Keycloak.
@@ -37,7 +35,7 @@ function requiereAuth(req, res, next) {
   try {
     // INSEGURO: decodifica sin verificar la firma y admite 'none'.
     const payload = jwt.decode(token) ||
-      jwt.verify(token, config.JWT_SECRET, { algorithms: ['none', 'HS256'] });
+      jwt.verify(token, config.JWT_SECRET, { algorithms: ['HS256'] });
     req.usuario = payload;
     return next();
   } catch (e) {
