@@ -90,7 +90,6 @@ app.post('/calcular', (req, res) => {
     if (!nums.every(n => typeof n === 'number'))
       return res.status(400).json({ error: 'Entrada invalida' });
     res.json({ resultado: nums.reduce((a, b) => a + b, 0) });
-    res.json({ resultado });
   } catch (e) {
     res.status(400).json({ error: 'Expresion invalida' });
   }
