@@ -8,8 +8,8 @@
 
 const jwt = require('jsonwebtoken');
 const config = require('./config');
-const { expressjwt } = require('express-jwt');
-const jwksRsa = require('jwks-rsa');
+//const { expressjwt } = require('express-jwt');
+//const jwksRsa = require('jwks-rsa');
 // valida el token contra el JWKS de Keycloak, algorithms: ['RS256']
 
 // [VULN-4] Verificacion de JWT insegura.
